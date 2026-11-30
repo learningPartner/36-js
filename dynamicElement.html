@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="row">
+        <div class="col-3">
+            <ul id="myCityUl">
+            </ul>
+        </div>
+        <div class="col-3" id="div2">
+
+        </div>
+        <div class="col-6" id="div33">
+
+        </div>
+    </div>
+
+    <input>
+
+
+    <script>
+        var cityList = ["Pune", "Nagpur", "Mumbai", "Thane", "Chandrapur", "Solapur"]
+        debugger;
+        for (let index = 0; index < cityList.length; index++) {
+            const cityName = cityList[index];
+
+            const cityLi = document.createElement("li");
+            cityLi.innerText = cityName;
+
+            document.getElementById("myCityUl").append(cityLi)
+
+            // const myBtn = document.createElement("button");
+            // myBtn.className = "btn btn-block btn-success"
+            // myBtn.innerText = cityName;
+
+            // document.getElementById("div2").append(myBtn)
+
+            const btnParentDiv =  document.createElement("div");
+            btnParentDiv.className = "d-grid";
+
+            const myBtn = document.createElement("button");
+            myBtn.className = "btn btn-success my-2"
+            myBtn.innerText = cityName;
+
+            btnParentDiv.append(myBtn);
+
+            document.getElementById("div2").append(btnParentDiv)
+
+
+
+
+
+
+
+            const myText = document.createElement("input");
+            myText.type = "text";
+            myText.value = cityName;
+
+            document.getElementById("div33").append(myText)
+
+            
+
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>

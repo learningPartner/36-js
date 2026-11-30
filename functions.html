@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+
+        var num1 = 12;
+        var num2 = 33;
+
+        function addTwoNumber() {
+            var result = num1 + num2;
+            console.log("Addition " + result);
+        }
+
+        function addNumberWithSquare() {
+            var sql1 = num1 * num1;
+            var squ2 = num2 * num2;
+            var result = sql1 + squ2;
+            alert("Square Addition " + result)
+        }
+
+        addNumberWithSquare()
+
+        addTwoNumber()
+
+        function addTwoNumWithParam(num1 = 0, num2 = 0) {
+
+            var result = num1 + num2;
+            console.log("Add " + result)
+        }
+
+        addTwoNumWithParam(12, 15);
+        addTwoNumWithParam(22, 33, 44)
+        addTwoNumWithParam(2)
+        addTwoNumWithParam();
+
+
+        //invoke || execute
+
+        function getPieValue() {
+
+            return 3.14;
+        }
+
+        function getSum(num1, num2) {
+            debugger;
+            var addtion = num1 + num2;
+            return addtion
+        }
+
+        console.log(addtion)
+
+        const valyue = getPieValue();
+        debugger;
+        const res1 = getSum(4, 8);
+        const res2 = getSum(12, 12);
+
+
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>

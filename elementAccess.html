@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="row">
+        <div class="col-2">
+            <input type="text" placeholder="Enter Product" id="txtProdName">
+        </div>
+        <div class="col-2">
+            <select name="" id="dpdlCity" onchange="readCity()">
+                <option >Pune</option>
+                <option >Nagpur</option>
+                <option >Mumbai</option>
+            </select>
+        </div>
+        <div class="col-2">
+            <input type="checkbox" placeholder="Enter Product" id="chkActive">
+        </div>
+        <div class="col-2">
+            <button onclick="readProducts()">Read Product</button>
+        </div> 
+        <div class="col-2">
+               <input type="text" placeholder="Enter City" id="txtCityName">
+               <br>
+            <button onclick="readCity()">Read City</button>
+            <button onclick="setCity()">Set City</button>
+        </div> 
+         <div class="col-2">
+            <button onclick="getCehcboxVlaue()">Read Active</button>
+            <button onclick="toggleCheckbox()">Toggle</button>
+        </div> 
+    </div>
+
+    <hr>
+    <div class="row">
+        <div class="co-2">
+            <p id="para"> This is Sample text</p>
+        </div>
+        <div class="col-3">
+            <div id="myDiv">
+                <p>Samle Para</p>
+                <span>My Span</span>
+                <label for="">My Lable</label>
+                <input type="text">
+            </div>
+        </div>
+        <div class="col-3" id="myCopydv">
+
+        </div>
+        <div class="col-2">
+            <button onclick="readpara()">Read Para</button>
+        </div> 
+         <div class="col-2">
+            <button onclick="readDiv()">Read Div</button>
+             <button onclick="copyDivHtml()">Copy  Div</button>
+        </div> 
+    </div>
+
+    <hr>
+     <hr>
+    <div class="row">
+        <div class="col-2">
+            <input type="text" id="textNum1" placeholder="num 1 ">
+        </div>
+        <div class="col-2">
+           <button onclick="copyPaste()">Copy Paste</button>
+        </div>
+        <div class="col-2">
+            <input type="text" id="textNum2" placeholder="num 2">
+        </div>
+        <div class="col-2">
+            <span id="mySpan"></span>
+        </div>
+    </div>
+
+    <script>
+        var isCheck =  false;
+
+        function copyDivHtml() {
+            const divHtml =  document.getElementById("myDiv").innerHTML;
+            debugger;
+            document.getElementById("myCopydv").innerHTML = divHtml;
+
+        }
+
+        function toggleCheckbox() {
+            debugger;
+            isCheck = !isCheck;
+            document.getElementById("chkActive").checked = isCheck
+        }
+        function setCity() {
+            const city =  document.getElementById("txtCityName").value;
+
+            document.getElementById("dpdlCity").value = city;
+
+        }
+        function copyPaste() {
+            const num1 =  document.getElementById("textNum1").value;
+
+            document.getElementById("textNum2").value = num1;
+
+            document.getElementById("mySpan").innerText = num1.toUpperCase();
+
+        }
+
+        function readDiv() {
+            const myDivText =  document.getElementById("myDiv").innerText;
+            console.log(myDivText)
+            const divHtml = document.getElementById("myDiv").innerHTML;
+            console.log(divHtml)
+        }
+
+        function readpara() {
+            const paratText =  document.getElementById("para").innerText;
+            console.log(paratText)
+        }
+
+        function getCehcboxVlaue() {
+            const isActive =  document.getElementById("chkActive").checked;
+            console.log(isActive)
+        }
+
+        function readCity(){
+            const cityName = document.getElementById("dpdlCity").value;
+            alert(cityName)
+        }
+
+        function readProducts() {
+            const productName =  document.getElementById("txtProdName").value;
+            alert(productName)
+            console.log('fun exe')
+        }
+    </script>
+    
+
+    <script>
+
+        var courseName = "Full_Stack_Angular_course_Angularjs";
+
+        console.log(courseName.split("A"))
+
+        var name1 = "Chetan"
+        var name2 = "Rahul";
+
+        var concat = name1 +  name2; 
+        var concat2 =  name1.concat(name2);
+
+        var firstChar = name1.charAt(0) 
+
+        var title =  "   Chetan Jopgi     ";
+
+        console.log(title)
+
+        var trimmedText =  title.trim();
+        debugger;
+        var currentDate =  new Date();
+
+        var year =  currentDate.getFullYear();
+         debugger;
+
+    </script>
+</body>
+</html>

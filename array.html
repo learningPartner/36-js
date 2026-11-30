@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        var cityList = ["Pune","Nagpur","Mumbai","Thane", 345, {}];
+        debugger;
+
+        console.log(cityList.length)
+ 
+        cityList.splice(1,1)
+
+        cityList.push("Solapur")
+        cityList.push("Chandrapur")
+
+        cityList.pop();
+
+        cityList.unshift("Bhadrawati");
+        cityList.unshift("Jaipur");
+        cityList.unshift("Upadipur");
+
+        cityList.shift();
+
+
+        var rollNoList  = [111,112,113,114,115,116,117,118];
+
+        var boolenaArray = [true, true, false]
+
+        console.log(cityList)
+
+        console.log(cityList[1])
+        
+        cityList[2] = "Navi Mumbai";
+
+        console.log(cityList)
+
+        console.log(cityList[8]);
+
+        cityList[5] = "Solapur"
+
+        debugger;
+
+        var employeeList = [
+            {empName:'chetan',empCity:"Pune"},
+            {empName: 'Rahul', empCity:'Mumbai'},
+            {empName:'Sahilkl',empCity:"Solapur", state:"MH"},
+            {empName: 'Omkar', isActive: false}
+        ]
+
+        debugger;
+
+        console.log(employeeList[2].empCity)
+
+         console.log(employeeList[2]['empCity'])
+
+        employeeList[0].isActive = false;
+        debugger;
+
+
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input type="text" id="txtNum" placeholder="enytre num" />
+    <button onclick="printTable()">Print Table</button>
+
+    <script>
+        //for forEach forIn do while while for of
+        debugger
+        // for(var index = 0; index < 5; index++) {
+        //     console.log("for "+ index)
+        // }
+
+        // for(var i = 5; i > 0;i--) {
+        //     console.log('reverse '+ i)
+        // }
+        // 5 * 1  = 5
+        // 5 * 2  = 10
+
+        function printTable() {
+            const num = document.getElementById("txtNum").value;
+            debugger;
+            // for (let index = 1; index < 11; index++) {
+            //     if(index %2 !=0) {
+            //         continue;
+            //     }
+            //     console.log("start");
+            //     const res =  num * index;
+            //     console.log(num + " * " + index + " = " + res)
+            //     console.log("ENd");
+
+            // }
+            let totalSum = 0;
+
+            for (let index = 1; index < 11; index++) {  
+                 debugger;
+                 if(totalSum > 20) {
+                    break;
+                 }
+                const res = num * index;
+                totalSum = totalSum + res;
+                console.log(num + " * " + index + " = " + res) 
+            }
+           
+        }
+
+        // for(let index = 1; index < 11; index ++) {
+        //     console.log(5 + " * " + index + " = "+ 5 * index)
+        // }
+
+
+        // var numberList =  [1,23,53,64,75,6,77,88,99,0];
+
+        // for(let index=0; index < numberList.length; index++) {
+        //     console.log(numberList[index])
+        // }
+
+        
+        var employeeList = [
+            {empName:'chetan',empCity:"Pune"},
+            {empName: 'Rahul', empCity:'Mumbai'},
+            {empName:'Sahilkl',empCity:"Solapur", state:"MH"},
+            {empName: 'Omkar', isActive: false}
+        ];
+
+        for(let index = 0; index< employeeList.length;index++) {
+            console.log(employeeList[index].empName)
+        }
+
+
+
+    </script>
+</body>
+
+</html>

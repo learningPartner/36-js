@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+
+    <div class="row">
+        <div class="col-3">
+            <input type="text" placeholder="enter id" id="txtId">
+        </div>
+        <div class="col-3">
+            <input type="text" placeholder="enter Name" id="txtName">
+        </div>
+        <div class="col-3">
+            <input type="text" placeholder="enter City" id="textCity">
+        </div>
+        <div class="col-2">
+            <button onclick="saveEmployee()">Save empployee Details</button>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-4" id="prod1">
+            <ul id="tvDetails">
+                 
+            </ul>
+        </div>
+         <div class="col-4" id="prod2">
+            <ul id="tshirt">
+
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        var empId = 121;
+        var empName = "Rahuk";
+        var empCity = "Maumbai";
+
+
+        //key || fields || properties
+        // value
+
+        var employeeObj = {
+            empName: 'chetan',
+            empMobile: '0099887766',
+            email:"chetan@gmail.conm",
+            permanentAddress: {
+                AddreesLine1: 'Plot no 98, Mahlaxmi Nagar',
+                City:'Nagpur',
+                state: 'MH',
+                Pincode: '112233'
+            },
+            currentAddreess: {
+                AddreesLine1: 'Viman Nagar',
+                City:'Pune',
+                state: 'MH',
+                Pincode: '334455'
+            },
+            skills: [
+                "Angular",
+                "Java",
+                "Html",
+                "Csss"
+            ],
+            experineceList: [
+                {compoanyName: 'Accenture', duration:'2 Years ', hrConatct:'231123123', designation:'Sr Analyst'},
+                {compoanyName: 'Virtsua', duration:'1 Years ', hrConatct:'434534543', designation:'Sr Software Enginner'},
+            ]
+        }
+
+        console.log(employeeObj.permanentAddress.City);
+        var tvObj = {
+            proiductName: "TCL 108 cm (43 inches) Smartchoice 4K Ultra HD",
+            price: '25000',
+            properties: [
+                {keyName:'Display Technology' , value:'QLED'},
+                {keyName:'Resolution' , value:'60 Hz'},
+                {keyName:'Connectivity Technology' , value:'16:9'},
+                {keyName: 'Contrast Ratio', value:'5000:1 Pixels'}
+            ]
+        }
+
+        for (let index = 0; index < tvObj.properties.length; index++) {
+            const propertyLi =  document.createElement("li");
+            const keyName =  document.createElement("strong");
+            keyName.innerText = tvObj.properties[index].keyName;
+            keyName.className ="mx-2"
+            propertyLi.append(keyName);
+
+            const valueName =  document.createElement("span");
+            valueName.innerText = tvObj.properties[index].value;
+            propertyLi.append(valueName)
+
+            document.getElementById("tvDetails").append(propertyLi)
+
+
+        }
+
+        var TShirt = {
+            proiductName: "Women's Pink Heart Graphic Printed Oversized Round Neck Short Sleeve T-Shirt",
+            price: '450',
+            properties: [
+                {keyName:'Material composition' , value:'Cotton Blend'},
+                {keyName:'Fit type' , value:'Oversized Fit'},
+                {keyName:'Collar style' , value:'Collarless'} 
+            ]
+        }
+
+
+        
+        for (let index = 0; index < TShirt.properties.length; index++) {
+            const propertyLi =  document.createElement("li");
+            const keyName =  document.createElement("strong");
+            keyName.innerText = TShirt.properties[index].keyName;
+            keyName.className ="mx-2"
+            propertyLi.append(keyName);
+
+            const valueName =  document.createElement("span");
+            valueName.innerText = TShirt.properties[index].value;
+            propertyLi.append(valueName)
+
+            document.getElementById("tshirt").append(propertyLi)
+
+
+        }
+
+
+
+        var productObj = {
+            proiductName: "Iphone 15",
+            price: '1,50,000',
+            varients: [
+                { ram:'4 GB', price:'120,000', color: 'red'},
+                {ram:'6 GB' ,price:'150,000', color: 'blue'}
+            ],
+            images: [
+                "image1.png",
+                "imgae2.png"
+            ],
+            offers: [
+                "PayTm poffer",
+                "CashBack offer"
+            ],
+            // properties: {
+            //     DisplayTechnology: '',
+            //     RefreshRate: '',
+            //     ConnectivityTechnology:""
+            // },
+            properties: [
+                {keyName:'DisplayTechnology' , value:''},
+                {keyName:'RefreshRate' , value:''},
+                {keyName:'ConnectivityTechnology' , value:''}
+            ]
+
+        }
+
+
+
+        var empployee = {
+            empId: 121,
+            empName: 'Rahul',
+            empCity: 'Pune',
+            empMobileNo: '1122334455'
+        }
+
+        var studentDetails = {
+            "1studName":"Chetan",
+            "city":"Pune",
+            "@email":"chetan@gmail.com",
+            "stud state":"MAHA"
+        }
+        debugger;
+        var studNameKey = "1studName" 
+        console.log(studentDetails[studNameKey])
+        console.log(studentDetails['stud state'])
+
+        var keyArray = Object.keys(empployee)
+        debugger;
+        var valueArray =  Object.values(empployee);
+        debugger;
+        var keyValuePair =  Object.entries(empployee)
+
+        document.getElementById("txtId").value = empployee.empId;
+        document.getElementById("txtName").value = empployee.empName;
+        document.getElementById("textCity").value = empployee.empCity;
+        debugger;
+        console.log(empployee.empName);
+        console.log(empployee.state);
+
+        console.log(empployee['empMobileNo'])
+
+        empployee['empMobileNo'] = "3344556677";
+
+        console.log(empployee['empMobileNo'])
+
+        empployee.state = "Maharashtra";
+        empployee.empId = 132;
+
+        // empployee = {
+        //     id: 111,
+        //     name:'chetan'
+        // }
+
+        console.log(empployee.state);
+
+        var productObj = {
+            prodName: 'Samsung A-2',
+            category: 'Mobile',
+            price: 12500,
+            isAvailable: false
+        }
+
+        var priceKey = 'price';
+
+        console.log(productObj[priceKey])
+
+        function saveEmployee() {
+            console.log(empployee)
+            const id = document.getElementById("txtId").value;
+            empployee.empId = id;
+            empployee.name = document.getElementById("txtName").value;
+            empployee.empCity = document.getElementById("textCity").value;
+
+            console.log(empployee)
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body onscroll="onPageScroll()" >
+
+    <div class="row">
+        <div class="col-2">
+            <button class="btn btn-success" onclick="onBtnClicke()">Read</button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-success" ondblclick="onbtnDoubleClcik()">Read</button>
+        </div>
+        <div class="col-2">
+            <p onclick="onBtnClicke()">Para Click Me</p>
+        </div>
+        <div class="col-2" onclick="onclickOption()">
+            Div 11
+        </div>
+        <div class="col-3">
+            <select onchange="onCityChange()">
+                <option>Nagpur</option>
+                <option>Pune</option>
+                <option>Mumbai</option>
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" onchange="onTextChnage()">
+        </div>
+        <div class="col-3">
+            <input type="text" oninput="onTextChnage()">
+        </div>
+        <div class="col-3">
+            <input type="text" onfocus="onActive()" onblur="onLeft()">
+        </div>
+        <div class="col-3">
+            <input type="text" placeholder="Student" oncopy="onCopy()" onkeydown="onkeyEvent()">
+        </div> 
+    </div>
+    <script>
+        function onCopy() {
+            console.log("copied")
+        }
+
+        function onkeyEvent() {
+            console.log("key preswssed")
+        }
+        function onPageScroll() {
+            console.log("Scroll Happened")
+        }
+        function onMousein() {
+            console.log("Pointer Enetered Div")
+        }
+        function onMouseLeaveDiv() {
+            console.log("Pointer Left Div")
+        }
+    </script>
+    <div class="row">
+        <div class="col-4">
+            <div onmouseenter="onMousein()" onmouseleave="onMouseLeaveDiv()"
+                style="background-color: red;width: 200px;height: 200px;">
+                Square
+            </div>
+        </div>
+        <div class="col-4">
+            <div style="background-color: red;width: 200px;height: 200px;border-radius: 50%;">
+                Circle
+            </div>
+        </div>
+        <div class="col-4">
+            <div style="background-color: red;width: 200px;height: 50px">
+                Rectabngle
+            </div>
+        </div>
+    </div>
+
+    <div style="width: 500px;height: 400px;background-color: blue;overflow-y:auto ;" onscroll="onDivScroll()">
+        Some dive
+        <div style="height: 400px;background-color: red;">
+            OMS ediv2
+        </div>
+        <hr>
+        <hr>
+        <hr>
+        <hr>
+        <div style="height: 400px;background-color: orange;">
+            OMS ediv2
+        </div>
+
+    </div>
+
+
+
+
+
+    <script>
+        function onDivScroll() {
+            console.log("On Div Scroll")
+        }
+
+        function onLeft() {
+            console.log("Text De-Active")
+        }
+
+        function onActive() {
+            console.log("text active")
+        }
+
+        function onTextChnage() {
+            console.log("text Chnages")
+        }
+        function onCityChange() {
+            alert("City Got Chnaged")
+        }
+        function onclickOption() {
+            alert("Option clciked")
+        }
+        function onBtnClicke() {
+            alert("Btn Clicked")
+        }
+
+        function onbtnDoubleClcik() {
+            alert("btn clciked twice")
+        }
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: red;
+        }
+
+        .rect {
+            width: 200px;
+            height: 200px;
+            background-color: blueviolet;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-3">
+            <div class="p-3" id="div11">
+                Div 1
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="p-3" id="div22">
+                Div 1
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <button onclick="addDangerClass()">Red</button>
+            <button onclick="addSuccessClass()">Green</button>
+        </div>
+        <div class="col-3">
+            <button onclick="toggleDiv2()">Toggle Classes</button>
+        </div>
+    </div>
+    <hr>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <div class="p-3 bg-success" id="div33">
+                Div 33
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="p-3" id="div44">
+                div 44
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+             <button onclick="hideDiv()">Hide</button>
+             <button onclick="shiowDiv()">Show</button>
+        </div>
+        <div class="col-3"> 
+            <input type="text" onchange="addDiv44Color()" id="txtColor" placeholder="Enter Color">
+        </div>
+    </div>
+    <script>
+        var isCircle = true;
+
+        function addDiv44Color() {
+            console.log('addDiv44Color')
+            const color  = document.getElementById("txtColor").value; 
+            document.getElementById("div44").style.backgroundColor =  color;
+        }
+
+        function hideDiv(){
+            document.getElementById("div33").style.display = "none"
+        }
+        function shiowDiv() {
+            document.getElementById("div33").style.display = "block"
+        }
+
+        function toggleDiv2() {
+            isCircle = !isCircle;
+            document.getElementById("div22").className = isCircle == true ? "rect" : "circle"
+        }
+
+        function addDangerClass() {
+            document.getElementById("div11").className = "p-3 bg-danger"
+
+            // document.getElementById("div11").classList.remove("bg-success")
+            // document.getElementById("div11").classList.add("bg-danger")
+        }
+        function addSuccessClass() {
+            document.getElementById("div11").className = "p-3 bg-success"
+            // document.getElementById("div11").classList.remove("bg-danger")
+            // document.getElementById("div11").classList.add("bg-success")
+        }
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-2">
+            <select name="" id="dpdlCategory">
+                <option value="">Select category</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Camera">Camera</option>
+            </select>
+        </div>
+        <div class="col-2">
+            <input type="text" id="minprice" placeholder="min price">
+        </div>
+        <div class="col-2">
+            <input type="text" id="maxprice" placeholder="max price">
+        </div>
+        <div class="col-2">
+            <button onclick="onSearch()">Search</button>
+        </div>
+        <div class="col-2">
+            <button onclick="onReset()">Reset</button>
+        </div>
+    </div>
+
+
+    <script>
+
+        readLocalData()
+
+        function readLocalData() {
+
+            const cokkieData = document.cookie;
+            debugger;
+            const category = localStorage.getItem("categoryName")
+            const minprice = localStorage.getItem("minprice")
+            const maxprice = localStorage.getItem("maxprice")
+            debugger;
+
+            document.getElementById("dpdlCategory").value = category
+            document.getElementById("minprice").value = minprice
+            document.getElementById("maxprice").value = maxprice
+        }
+
+        function onReset() {
+            
+            document.getElementById("dpdlCategory").value = ""
+            document.getElementById("minprice").value = ""
+            document.getElementById("maxprice").value = ""
+
+            localStorage.removeItem('categoryName')
+            localStorage.removeItem('minprice')
+            localStorage.removeItem('maxprice')
+        }
+
+
+        function onSearch() {
+            const category = document.getElementById("dpdlCategory").value;
+            const minprice = document.getElementById("minprice").value;
+            const maxprice = document.getElementById("maxprice").value;
+
+            localStorage.setItem('categoryName', category)
+            localStorage.setItem('minprice', minprice)
+            localStorage.setItem('maxprice', maxprice)
+
+            sessionStorage.setItem('categoryName', category)
+            sessionStorage.setItem('minprice', minprice)
+            sessionStorage.setItem('maxprice', maxprice)
+
+            document.cookie = "categoryName="+category+";expires=Thu, 18 Dec 2042 12:00:00 UTC";
+            document.cookie = "minprice="+minprice+";expires=Thu, 18 Dec 2042 12:00:00 UTC";
+            document.cookie = "maxprice="+maxprice+";expires=Thu, 18 Dec 2042 12:00:00 UTC";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

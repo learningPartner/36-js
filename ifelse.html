@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-3">
+            <div class="p-3 bg-success" id="div11">
+                Div 11
+            </div>
+        </div>
+        <div class="col-3">
+            <input type="text" placeholder="Enter Num" id="txtNum">
+            <br>
+            <button onclick="checkNum()">Check Num</button>
+            <br>
+            <span id="spanResult"></span>
+        </div>
+        <div class="col-3">
+            <input type="text" onchange="checkOfferCode()" placeholder="Enter Offer Code" id="textOfferCode" />
+            <br>
+            <p id="offferText"></p>
+        </div>
+    </div>
+    <hr>
+
+    <div class="row">
+        <div class="col-3">
+            <button onclick="toggleDiv()">Toggle</button>
+        </div>
+    </div>
+
+    <script>
+
+        function checkOfferCode() {
+            const offerCode = document.getElementById("textOfferCode").value;
+            // if(offerCode == "BUS30") {
+            //     document.getElementById("offferText").innerText = "20% Off On ticket"
+            // } else if(offerCode == "NEW100"){
+            //     document.getElementById("offferText").innerText = "30% Off On ticket, For New Comer"
+            // } else if(offerCode == "GRAB50") {
+            //       document.getElementById("offferText").innerText = "100 Rs Cashback in Wallet"
+            // } else {
+            //     document.getElementById("offferText").innerText = "Invalid Offer Code"
+            // }
+
+            switch (offerCode) {
+                case "BUS30":
+                    document.getElementById("offferText").innerText = "20% Off On ticket"
+                    break;
+                case "NEW100":
+                    document.getElementById("offferText").innerText = "30% Off On ticket, For New Comer"
+                    break;
+                case "GRAB50":
+                     document.getElementById("offferText").innerText = "100 Rs Cashback in Wallet"
+                    break;
+                default:
+                    document.getElementById("offferText").innerText = "Invalid Offer Code"
+                    break;
+            }
+        }
+
+        function checkNum() {
+            const num = document.getElementById("txtNum").value;
+            if (num % 2 == 0) {
+                document.getElementById("spanResult").innerText = "Number is Even"
+            } else {
+                document.getElementById("spanResult").innerText = "Number is Odd"
+            }
+        }
+
+        var isDivVisiable = false;
+
+        function toggleDiv() {
+            debugger;
+            isDivVisiable = !isDivVisiable;
+
+            if (isDivVisiable == true) {
+                document.getElementById("div11").style.display = "none"
+            } else {
+                document.getElementById("div11").style.display = "block"
+            }
+
+        }
+
+
+
+        var isActive = false;
+
+        if (isActive == true) {
+            alert("Student is Active")
+        } else {
+            alert("Student is De-Active")
+        }
+
+    </script>
+
+</body>
+
+</html>
