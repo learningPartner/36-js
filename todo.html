@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo List</title>
+  <style>
+    :root {
+      --bg: #eef2f1;
+      --card: #ffffff;
+      --text: #1d2b2a;
+      --muted: #6b7c7a;
+      --line: #d9e2e0;
+      --accent: #1f7a6d;
+      --accent-dark: #165c52;
+      --danger: #c0392b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    .todo-app {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="search"] {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    input:focus,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .add-btn {
+      padding: 11px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .add-btn:hover { background: var(--accent-dark); }
+
+    .search-box {
+      margin-bottom: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .search-box input { width: 100%; }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    li span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    li.done span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .delete-btn {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      color: var(--danger);
+      background: transparent;
+      border: 1px solid var(--danger);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      color: #fff;
+      background: var(--danger);
+    }
+
+    @media (max-width: 480px) {
+      .todo-app { padding: 20px; }
+      .add-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="todo-app">
+    <h1>My tasks</h1>
+
+    <!-- Add task -->
+    <form class="add-form">
+      <input type="text" id="task-input" placeholder="What needs to be done?" aria-label="New task">
+      <button type="button" id="addBtn" class="add-btn">Add task</button>
+    </form>
+
+    <!-- Search / filter -->
+    <div class="search-box">
+      <input type="search" id="search-input" placeholder="Search tasks" aria-label="Search tasks">
+    </div>
+
+    <!-- Task list -->
+    <ul id="task-list">
+   
+    </ul>
+  </main>
+  <script src="./todojs.js"></script>
+
+</body>
+</html>
+
+   <!-- <li>
+        <span>Buy groceries</span>
+        <button type="button" class="delete-btn">Delete</button>
+      </li>
+      <li class="done">
+        <span>Pay electricity bill</span>
+        <button type="button" class="delete-btn">Delete</button>
+      </li>
+      <li>
+        <span>Call the dentist</span>
+        <button type="button" class="delete-btn">Delete</button>
+      </li> -->
