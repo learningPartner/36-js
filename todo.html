@@ -151,13 +151,15 @@
 
     <!-- Search / filter -->
     <div class="search-box">
-      <input type="search" id="search-input" placeholder="Search tasks" aria-label="Search tasks">
+      <input type="search" oninput="onFilter()" id="search-input" placeholder="Search tasks" aria-label="Search tasks">
     </div>
 
     <!-- Task list -->
     <ul id="task-list">
    
     </ul>
+
+    <p id="noRecP">No Task Added Yet</p>
   </main>
   <script src="./todojs.js"></script>
 
