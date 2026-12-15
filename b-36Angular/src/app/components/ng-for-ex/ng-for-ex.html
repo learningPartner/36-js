@@ -1,0 +1,312 @@
+
+<ul class="nav nav-tabs">
+    @for (item of tabList; track $index) {
+    <li class="nav-item" (click)="onSelectTab(item)">
+        <a class="nav-link " [ngClass]="selectTabName == item?'active':''" >{{item}}</a>
+    </li> 
+    }
+
+</ul>
+@if(selectTabName == 'Basic Info') {
+    <div class="row">
+        <div class="col-md-6 col-lg-4">
+            <div class="mb-3">
+                <label for="employeeName" class="form-label">Employee name</label>
+                <input id="employeeName" type="text" class="form-control" placeholder="Enter employee name">
+            </div>
+            <div class="mb-3">
+                <label for="employeeEmail" class="form-label">Email</label>
+                <input id="employeeEmail" type="email" class="form-control" placeholder="name@example.com">
+            </div>
+            <div class="mb-3">
+                <label for="employeePhone" class="form-label">Phone</label>
+                <input id="employeePhone" type="tel" class="form-control" placeholder="Enter phone number">
+            </div>
+            <div class="mb-3">
+                <label for="employeeDepartment" class="form-label">Department</label>
+                <input id="employeeDepartment" type="text" class="form-control" placeholder="Enter department">
+            </div>
+        </div>
+    </div>
+} @else if (selectTabName == 'Salary Details') {
+    <div class="row">
+        <div class="col-md-6 col-lg-4">
+            <div class="mb-3">
+                <label for="salaryAmount" class="form-label">Annual salary</label>
+                <input id="salaryAmount" type="number" min="0" class="form-control" placeholder="Enter annual salary">
+            </div>
+            <div class="mb-3">
+                <label for="salaryBonus" class="form-label">Annual bonus</label>
+                <input id="salaryBonus" type="number" min="0" class="form-control" placeholder="Enter annual bonus">
+            </div>
+            <div class="mb-3">
+                <label for="salaryFrequency" class="form-label">Pay frequency</label>
+                <select id="salaryFrequency" class="form-select">
+                    <option value="">Select pay frequency</option>
+                    <option>Monthly</option>
+                    <option>Biweekly</option>
+                    <option>Weekly</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="salaryEffectiveDate" class="form-label">Effective date</label>
+                <input id="salaryEffectiveDate" type="date" class="form-control">
+            </div>
+        </div>
+    </div>
+} @else if (selectTabName == 'Skills') {
+    <div class="row">
+        <div class="col-md-6 col-lg-4">
+            <div class="mb-3">
+                <label for="skillName" class="form-label">Skill</label>
+                <input id="skillName" type="text" class="form-control" placeholder="Enter a skill">
+            </div>
+            <div class="mb-3">
+                <label for="skillProficiency" class="form-label">Proficiency</label>
+                <select id="skillProficiency" class="form-select">
+                    <option value="">Select proficiency</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                    <option>Expert</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="skillYears" class="form-label">Years of experience</label>
+                <input id="skillYears" type="number" min="0" class="form-control" placeholder="Enter years">
+            </div>
+        </div>
+    </div>
+} @else if (selectTabName == 'Project') {
+    <div class="row">
+        <div class="col-md-6 col-lg-4">
+            <div class="mb-3">
+                <label for="projectName" class="form-label">Project name</label>
+                <input id="projectName" type="text" class="form-control" placeholder="Enter project name">
+            </div>
+            <div class="mb-3">
+                <label for="projectClient" class="form-label">Client</label>
+                <input id="projectClient" type="text" class="form-control" placeholder="Enter client name">
+            </div>
+            <div class="mb-3">
+                <label for="projectRole" class="form-label">Role</label>
+                <input id="projectRole" type="text" class="form-control" placeholder="Enter project role">
+            </div>
+            <div class="mb-3">
+                <label for="projectDescription" class="form-label">Description</label>
+                <textarea id="projectDescription" class="form-control" rows="3" placeholder="Describe the project"></textarea>
+            </div>
+        </div>
+    </div>
+} @else if (selectTabName == 'Experience') {
+    <div class="row">
+        <div class="col-md-6 col-lg-4">
+            <div class="mb-3">
+                <label for="experienceCompany" class="form-label">Company</label>
+                <input id="experienceCompany" type="text" class="form-control" placeholder="Enter company name">
+            </div>
+            <div class="mb-3">
+                <label for="experienceJobTitle" class="form-label">Job title</label>
+                <input id="experienceJobTitle" type="text" class="form-control" placeholder="Enter job title">
+            </div>
+            <div class="mb-3">
+                <label for="experienceStartDate" class="form-label">Start date</label>
+                <input id="experienceStartDate" type="date" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="experienceEndDate" class="form-label">End date</label>
+                <input id="experienceEndDate" type="date" class="form-control">
+            </div>
+        </div>
+    </div>
+}
+
+ 
+
+<div class="row">
+    <div class="col-6">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Mobile</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Subjects</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stud of studentList;let srNo = index;let isFirst=first;let isLast= last;let isEven =even;let isOddValue=odd">
+                    <td> {{srNo +1}}</td>
+                    <td> {{stud.studName}}</td>
+                    <td> {{stud.city}}</td>
+                    <td> {{stud.mobile}}</td>
+                    <td>
+                        {{isFirst}} -- {{isLast}}
+                        <br>
+                        {{isEven}} -- {{isOddValue}}
+                    </td>
+                    <td>
+                        <!-- {{stud.isActive ? 'Active': 'De-Active'}} -->
+
+                        <!-- <p *ngIf="stud.isActive" class="text-primary">Active</p>
+                        <p *ngIf="!stud.isActive" class="text-danger">De-Active</p> -->
+
+                        <!-- @if (stud.isActive) {
+                        <p class="text-primary">Active</p>
+                        } @else {
+                        <p class="text-danger">De-Active</p>
+                        } -->
+
+                        <p [class]="stud.isActive ? 'text-primary':'text-danger'">{{stud.isActive ? 'Active': 'De-Active'}}</p>
+                    
+                    
+                    </td>
+                    <td>
+                        <ul>
+                            @for (item of stud.subjectList; track $index) {
+                                <li>{{item}}</li>
+                            }
+                            
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-6">
+
+        <div class="row">
+            <div class="col-4 mt-2" *ngFor="let stud of studentList">
+                <div class="card">
+                    <div class="card-header bg-warning">{{stud.studName}}</div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                {{stud.city}}
+                            </div>
+                            <div class="col-6">
+                                {{stud.mobile}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Mobile</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (stud of studentList; track $index;let isFist=$first;let isLast=$last) {
+                <tr>
+                    <td> {{$index +1}}</td>
+                    <td> {{stud.studName}}</td>
+                    <td> {{stud.city}}</td>
+                    <td> {{stud.mobile}}</td>
+                    <td>
+                        {{isFist}} -- {{isLast}}
+                    </td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+    <div class="col-6">
+
+        <div class="row">
+            @for (studnet of studentList; track $index) { 
+            <div class="col-4 mt-2">
+                <div class="card">
+                    <div class="card-header bg-warning">{{studnet.studName}}</div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                {{studnet.city}}
+                            </div>
+                            <div class="col-6">
+                                {{studnet.mobile}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+
+
+
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-3">
+        <ul>
+            <li *ngFor="let city of cityList"> {{city}}</li>
+        </ul>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" *ngFor="let cityName of cityList"> {{cityName}} </button>
+    </div>
+    <div class="col-3">
+        <select>
+            <option *ngFor="let city of cityList">{{city}}</option>
+        </select>
+    </div>
+</div>
+
+<hr>
+<div class="row">
+    <div class="col-3">
+        @for (product of productList; track $index) {
+        <label class="text-warning mx-2">{{product}}</label>
+        }
+    </div>
+    <div class="col-3">
+        <select name="" id="">
+            @for (product of productList; track $index) {
+            <option value="">{{product}}</option>
+            }
+
+        </select>
+    </div>
+    <div class="col-3">
+        @for (item of productList; track $index) {
+        <input type="text" [value]="item">
+        }
+    </div>
+    <div class="col-3">
+        @for (eleType of inputList; track $index) {
+        @if(eleType == "textarea") {
+        <textarea></textarea>
+        } @else if (eleType =='button') {
+        <button>Save </button>
+        }
+        @else {
+        <input [type]="eleType">
+        }
+        <br>
+        }
+    </div>
+</div>
+
+<hr>

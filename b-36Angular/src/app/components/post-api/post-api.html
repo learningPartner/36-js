@@ -1,0 +1,70 @@
+<div class="row">
+    <div class="col-7">
+        <div class="card">
+            <div class="card-header bg-success">
+                Vehicle List
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr No</th>
+                            <th>Name</th>
+                            <th>City</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (stud of customerList(); track $index;) {
+                        <tr>
+                            <td> {{$index +1}}</td>
+                            <td> {{stud.customerName}}</td>
+                            <td> {{stud.customerCity}}</td>
+                            <td> {{stud.mobileNo}}</td>
+                            <td> {{stud.email}}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-5">
+        <div class="card">
+            <div class="card-header bg-success">
+                Vehicle Form
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">Enter Name</label>
+                        <input type="text" [(ngModel)]="newCustomerObj.customerName" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Enter City</label>
+                        <input type="text" [(ngModel)]="newCustomerObj.customerCity" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">Enter Mobile </label>
+                        <input type="text" [(ngModel)]="newCustomerObj.mobileNo" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Enter Email</label>
+                        <input type="text" [(ngModel)]="newCustomerObj.email" class="form-control">
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-6 text-center">
+                        <button class="btn btn-secondary ">Reset</button>
+                    </div>
+                    <div class="col-6 text-center">
+                        <button class="btn btn-success" (click)="onSaveCustomer()">Save Customer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

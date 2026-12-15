@@ -1,0 +1,91 @@
+<div class="row">
+    <div class="col-3" style="font-size: 30px;" [ngStyle]="{'background-color':divBgColor,color:'white'}">
+        div 11
+    </div>
+    <div class="col-3" [ngStyle]="userStyle">
+        Div 33
+        <p>This is p Tag</p>
+        <span>this is sapn tagf</span>
+    </div>
+    <div class="col-3" [ngStyle]="{'background-color':input1 == input2 ? 'yellow':'red' }">
+        div 44
+    </div>
+
+</div>
+<hr>
+
+<div class="row">
+    <div class="col-3">
+        <input type="text" [(ngModel)]="divBgColor" placeholder="Bg Color">
+    </div>
+     <div class="col-3">
+        <input type="text" [(ngModel)]="input1" placeholder="input 1">
+         <input type="text" [(ngModel)]="input2" placeholder="input 2">
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-3 p-3" [ngClass]="div1ClassName">
+        Div 11
+    </div>
+    <div class="col-3" >
+        <p [ngClass]="isStudentActive == true? 'active': 'deactive'">Student Status - {{isStudentActive}}</p>
+        <p [class]="isStudentActive == true? 'active': 'deactive'"> Status </p>
+    </div>
+    <div class="col-3 p-3">
+        <div [ngClass]="selectClassName">
+            Div 22
+        </div>
+    </div>
+    <div class="col-3">
+        <div [class]="selectClassName"> Div 33 </div>
+    </div>
+</div>
+
+<hr>
+<div class="row">
+    <div class="col-3">
+        <button (click)="addDiv1Class('bg-danger')">Red</button>
+        <button (click)="addDiv1Class('bg-success')">Green</button>
+    </div>
+    <div class="col-3">
+        <input type="checkbox" [(ngModel)]="isStudentActive">
+    </div>
+    <div class="col-3">
+        <select [(ngModel)]="selectClassName">
+            <option >bg-danger text-white</option>
+            <option > bg-warning text-secondary</option>
+            <option >bg-secondary</option>
+            <option >bg-primary</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+          <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Mobile</th> 
+                    <th>Status</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stud of studentList;let srNo = index;" >
+                    <td [ngStyle]="{color:stud.statusColor}"> {{srNo +1}}</td>
+                    <td [ngStyle]="{color:stud.statusColor}"> {{stud.studName}}</td>
+                    <td [ngStyle]="{color:stud.statusColor}"> {{stud.city}}</td>
+                    <td [ngStyle]="{color:stud.statusColor}"> {{stud.mobile}}</td>
+                    <td [ngClass]="stud.isActive == true ?'bg-success':'bg-danger'">
+                        {{stud.isActive == true ?"Active":"De-Active"}}
+                    </td>
+                    
+                     
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

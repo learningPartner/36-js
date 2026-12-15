@@ -1,0 +1,164 @@
+<table  style="width: 100%;">
+    <tr>
+        <td>
+            <h3> courseName => {{courseName}}</h3>
+        </td>
+        <td>
+            <input type="text" placeholder="courseName" [value]="courseName">
+        </td>
+        <td>
+            <input type="text" placeholder="courseName" value="{{courseName}}">
+        </td>
+        <td>
+            <input type="text" [(ngModel)]="courseName">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            isActive => {{isActive}}
+            <br>
+            <input type="checkbox" [(ngModel)]="isActive">
+        </td>
+        <td>
+             <select  [(ngModel)]="selectCity">
+                <option value="ngp">Naggur</option>
+                <option value="mum" >Mumbai</option>
+                <option value="pn">Pune</option>
+            </select>
+        </td>
+    </tr>
+</table>
+<table>
+    <tr>
+        <td>
+            <label for="">Enter Name</label>
+            <input type="text" [(ngModel)]="employeeObj.empName">
+        </td>
+         <td>
+            <label for="">Enter City</label>
+            <input type="text" [(ngModel)]="employeeObj.empCity">
+        </td>
+         <td>
+            <label for="">Enter State</label>
+            <input type="text" [(ngModel)]="employeeObj.empState">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            {{employeeObj.empName}}
+        </td>
+        <td>
+             {{employeeObj.empCity}}
+        </td>
+        <td>
+             {{employeeObj.empState}}
+        </td>
+    </tr>
+</table>
+<hr><hr>
+<table style="width: 100%;">
+    <tr>
+        <td>
+            <button (click)="showLanguageName('Java')">Show Java</button>
+            <button (click)="showLanguageName('Angular')">Show Angular</button>
+            <button (click)="showLanguageName('Dot Net')">Show Dot Net</button>
+            <button (click)="showLanguageName('Php')">Show Php</button>
+            <button (click)="showLanguageName('Pythoin')">Show Pythoin</button>
+        </td>
+
+        <td>
+            <button (click)="getPieValue()">get Pie value</button>
+        </td>
+        <td>
+            <h1>{{getPieValue()}}</h1>
+        </td>
+        <td> 
+            {{getAddtion(12,44)}}
+        </td>
+         <td> 
+            {{getAddtion(44,44)}}
+        </td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <td>
+            <button (click)="showAlert()">Show Alert</button>
+        </td>
+        <td>
+            <select [value]="selectCity" (change)="onCityChanged()">
+                <option value="ngp">Naggur</option>
+                <option value="mum" >Mumbai</option>
+                <option value="pn">Pune</option>
+            </select>
+        </td>
+        <td>
+            <input type="text" (change)="onTextChange()" placeholder="enyer roll">
+        </td>
+          <td>
+            <input type="text" (input)="onTextChange()" placeholder="enyer roll">
+        </td>
+
+    </tr>
+</table>
+
+
+<div (mouseenter)="onMouseENterDiv()" (mouseleave)="onMouseLfetDiv()" style="height: 200px;width: 200px; background-color: red;">
+    DDDD
+</div>
+<table style="width: 100%">
+    <tr>
+        <td>
+            <h2> {{courseName}}</h2>
+        </td>
+        <td>
+            {{courseName}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <input type="text" value="{{courseName}}" />
+        </td>
+        <td>
+            <input type="text" placeholder="{{hint}}">
+        </td>
+    </tr>
+</table>
+
+<hr>
+<div class="{{circleClassName}}">
+    {{courseName}}
+</div>
+
+{{courseName}}
+
+<hr>
+<hr>
+
+<table style="width: 100%;">
+    <tr>
+        <td>
+            <input type="text" placeholder="" [value]="studentName">
+        </td>
+        <td>
+            <select [value]="selectCity">
+                <option value="ngp">Naggur</option>
+                <option value="mum">Mumbai</option>
+                <option value="pn">Pune</option>
+            </select>
+        </td>
+        <td [class]="backClassName">
+            222
+        </td>
+        <td>
+            <textarea [rows]="numOfRows" name="" id=""></textarea>
+        </td>
+        <td>
+            <input [type]="myInputType">
+        </td>
+        <td>
+            <input type="text" minlength="3" maxlength="5">
+        </td>
+    </tr>
+</table>

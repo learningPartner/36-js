@@ -5,6 +5,10 @@ var localStorageKeyName = "todoList";
 readLocalData();
 renderTaskList();
 
+var courseNAme = "Angular"
+
+courseNAme = true;
+
 document.getElementById("addBtn").addEventListener("click", addTask);
 
 function readLocalData() {

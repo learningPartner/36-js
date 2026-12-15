@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+
+        // this
+        //shortret synatx
+        //no need of retun keyword in arrow 
+
+        // var obj = {
+        //     studentName: 'Chetan',
+        //     mobile: '998877565',
+        //     printName: () => {
+        //         debugger;
+        //         console.log(this.studentName)
+        //     },
+        //     printNormalName: function() {
+        //         debugger;
+        //         console.log(this.studentName)
+        //     }
+        // }
+
+        // obj.printName()
+
+        // obj.printNormalName()
+
+        // function getSumEx( num1, num2){
+        //     debugger;
+        //     console.log(arguments)
+        // }
+
+        // getSumEx(4, 7)
+
+        // const getSim =(num1, num2) =>{
+        //     debugger;
+        //      console.log(arguments)
+        // }
+
+        // getSim(2,6)
+
+        debugger;
+        function printDetails(city, state) {
+            debugger;
+            console.log(this.name + "- "+this.mobile)
+        }
+
+       
+        const emp = {
+            name: 'Rahul',
+            mobile: '1122334455'
+        }
+
+        //print.call(emp)
+
+       // printDetails.call(emp)
+       var sss= printDetails.call(emp,["Pune", "MAh"])
+
+        printDetails.apply(emp,["Pune", "MAh"])
+
+        var funtuer =  printDetails.bind(emp,"Pune", "MAh")
+        funtuer();
+
+        const student = {
+            name: 'Rahul',
+            mobile: '1122334455'
+        }
+        printDetails.call(student)
+
+
+
+        
+
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<div class="row">
+    <div class="col-3">
+        courseName => {{courseName}}
+    </div>
+    <div class="col-3">
+        studentName => {{studentName()}}
+    </div>
+    <div class="col-3">
+        productName => {{productName()}}
+    </div>
+</div>
+
+<hr>
+<div class="row">
+    <div class="col-3">
+        <button (click)="changeCourse('Angular')">Angular</button>
+        <button (click)="changeCourse('React')">React</button>
+    </div>
+     <div class="col-3">
+        <button (click)="changeStudentName('Sachin')">Sachin</button>
+        <button (click)="changeStudentName('Ram')">Ram</button>
+        <button (click)="changeStudentName('Shyam')">Shyam</button>
+        <button (click)="changeStudentName('Manav')">Manav</button>
+    </div>
+</div>
+
+ 

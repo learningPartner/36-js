@@ -1,0 +1,50 @@
+<div class="row">
+    <div class="col-3">
+        <button (click)="getAllUsers()">Get All Users</button>
+    </div>
+    <div class="col-6">
+        <button (click)="getPhotos()">Get All Phots</button>
+    </div>
+    <div class="col-3">
+        <button (click)="getAllCity()">Get City</button>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        <ul>
+            @for (item of usersData(); track $index) {
+            <li>{{item.name}} - {{item.phone}}</li>
+            }
+
+        </ul>
+    </div>
+    <div class="col-6">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>title</th>
+                    <th>url</th>
+                    <th>thumbnailUrl</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of photosList(); track $index) {
+                <tr>
+                    <td>{{item.title}}</td>
+                    <td>{{item.url}}</td>
+                    <td>
+                        <img [src]="item.thumbnailUrl" >
+                    </td>
+                </tr>
+                } 
+            </tbody>
+        </table>
+    </div>
+    <div class="col-3">
+        <select class="form-select"> 
+            <option value="">Select City</option>
+            <option  *ngFor="let city of cityList()" [value]="city.cityId" > {{city.cityName}}</option>
+        </select>
+    </div>
+</div>

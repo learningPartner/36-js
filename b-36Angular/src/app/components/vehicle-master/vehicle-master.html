@@ -1,0 +1,95 @@
+<div class="container-fluid py-4">
+    <div class="row g-3">
+        <div class="col-12 col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <h3 class="mb-0">Vehicle Master</h3>
+                    <small class="text-muted">Manage your vehicle inventory</small>
+                </div>
+                <span class="badge text-bg-dark">3 vehicles</span>
+            </div>
+
+            <div class="row g-2">
+                @for (item of vehcileList(); track $index) {
+                <div class="col-12 col-sm-6 col-xl-4">
+                    
+                          <div class="card bg-warning h-100 shadow-sm">
+                        <div class="card-body p-2">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div class="flex-grow-1">
+                                    <span class="badge text-bg-dark">{{item.regNo}}</span>
+                                    <h6 class="card-title mt-1 mb-0">{{item.brand}} {{item.model}}</h6>
+                                    <small class="text-dark-emphasis">{{item.year}} · {{item.color}}</small>
+                                </div>
+                                <img [src]="item.carImage" [alt]="item.brand + ' ' + item.model"
+                                    class="vehicle-card-image rounded bg-light">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center gap-1">
+                                <small class="fw-semibold">₹{{item.dailyRate}} / day</small>
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Toyota Innova actions">
+                                    <button type="button" class="btn btn-outline-dark px-2 py-1">Edit</button>
+                                    <button type="button" class="btn btn-dark px-2 py-1">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                  
+                </div>
+                 }
+
+                
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">Vehicle Details</h5>
+                    <small class="text-white-50">Add or update a vehicle</small>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3"> 
+                        <div class="col-6">
+                            <label for="regNo" class="form-label">Registration No.</label>
+                            <input id="regNo" type="text" class="form-control" [(ngModel)]="newCarObj.regNo" placeholder="e.g. MH12AB1234">
+                        </div>
+                        <div class="col-6">
+                            <label for="brand" class="form-label">Brand</label>
+                            <input id="brand" type="text" class="form-control" [(ngModel)]="newCarObj.brand" placeholder="e.g. Toyota">
+                        </div>
+                        <div class="col-6">
+                            <label for="model" class="form-label">Model</label>
+                            <input id="model" type="text" class="form-control" [(ngModel)]="newCarObj.model" placeholder="e.g. Innova">
+                        </div>
+                        <div class="col-6">
+                            <label for="year" class="form-label">Year</label>
+                            <input id="year" type="number" class="form-control" [(ngModel)]="newCarObj.year" placeholder="e.g. 2024">
+                        </div>
+                        <div class="col-6">
+                            <label for="color" class="form-label">Color</label>
+                            <input id="color" type="text" class="form-control" [(ngModel)]="newCarObj.color" placeholder="e.g. White">
+                        </div>
+                        <div class="col-6">
+                            <label for="dailyRate" class="form-label">Daily Rate (₹)</label>
+                            <input id="dailyRate" type="number" class="form-control" [(ngModel)]="newCarObj.dailyRate" placeholder="e.g. 2500">
+                        </div>
+                        <div class="col-6">
+                            <label for="carImage" class="form-label">Car Image URL</label>
+                            <input id="carImage" type="text" class="form-control" [(ngModel)]="newCarObj.carImage" placeholder="Image URL">
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mt-3">
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-secondary w-100">Reset</button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-warning w-100 fw-semibold" (click)="onSaveCar()">Save Vehicle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

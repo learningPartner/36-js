@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Todo List</title>
-  <style>
-    :root {
+:root {
       --bg: #eef2f1;
       --card: #ffffff;
       --text: #1d2b2a;
@@ -136,45 +129,3 @@
       .todo-app { padding: 20px; }
       .add-form { flex-direction: column; }
     }
-  </style>
-</head>
-<body>
-
-  <main class="todo-app">
-    <h1>My tasks</h1>
-
-    <!-- Add task -->
-    <form class="add-form">
-      <input type="text" id="task-input" placeholder="What needs to be done?" aria-label="New task">
-      <button type="button" id="addBtn" class="add-btn">Add task</button>
-    </form>
-
-    <!-- Search / filter -->
-    <div class="search-box">
-      <input type="search" oninput="onFilter()" id="search-input" placeholder="Search tasks" aria-label="Search tasks">
-    </div>
-
-    <!-- Task list -->
-    <ul id="task-list">
-   
-    </ul>
-
-    <p id="noRecP">No Task Added Yet</p>
-  </main>
-  <script src="./todojs.js"></script>
-
-</body>
-</html>
-
-   <!-- <li>
-        <span>Buy groceries</span>
-        <button type="button" class="delete-btn">Delete</button>
-      </li>
-      <li class="done">
-        <span>Pay electricity bill</span>
-        <button type="button" class="delete-btn">Delete</button>
-      </li>
-      <li>
-        <span>Call the dentist</span>
-        <button type="button" class="delete-btn">Delete</button>
-      </li> -->

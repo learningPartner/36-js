@@ -1,0 +1,112 @@
+<div class="row">
+    <div class="col-3 bg-secondary p-4" *ngIf="isDiv1Visiable">
+        div 11 - {{div2VisiableState}}
+    </div>
+    <div class="col-3 bg-success p-4" *ngIf="div2VisiableState == 'visiable'">
+        Div 22 - {{num1}} --- {{num2}}
+    </div>
+    <div class="col-3 bg-danger p-4" *ngIf="num1  == num2">
+        div 33
+    </div>
+</div>
+<div class="row">
+    @if (isDiv1Visiable == true) {
+    <div class="col-3 bg-secondary p-4">
+        div 44 - {{div2VisiableState}}
+    </div>
+    } @else {
+    <p>Div Hidden</p>
+    }
+
+    <div class="col-3 bg-success p-4">
+        Div 55 - {{num1}} --- {{num2}}
+    </div>
+    <div class="col-3 bg-danger p-4">
+        div 66
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        <button (click)="onShowDiv1()">Show</button>
+        <button (click)="onHideDiv1()">Hide</button>
+    </div>
+    <div class="col-3">
+        <button (click)="toggleDiv2()">Toggle</button>
+    </div>
+    <div class="col-3">
+        <input type="text" placeholder="num 1" [(ngModel)]="num1">
+        <input type="text" placeholder=" num 2" [(ngModel)]="num2">
+    </div>
+</div>
+
+<hr>
+<div class="row">
+    <div class="col-3">
+        <select class="form-select" [(ngModel)]="selectedCast">
+            <option value="obc">OBC</option>
+            <option value="open">Open</option>
+            <option value="sc">SC</option>
+            <option value="nt">NT</option>
+            <option value="other">Other Cast</option>
+        </select>
+    </div>
+    <div class="col-3">
+        --{{selectedCast}}
+        <input type="text" *ngIf="selectedCast == 'other'" class="form-control" placeholder="Other Cast">
+    </div>
+    <div class="col-3">
+        @if (selectedCast == 'other') {
+        <input type="text" class="form-control" placeholder="Other Cast">
+        }
+
+    </div>
+</div>
+<hr>
+
+<div class="row">
+    <div class="col-3">
+        <input type="checkbox" [(ngModel)]="isOfferAvailabel"> Do you have offer Code
+    </div>
+    <div class="col-3" *ngIf="isOfferAvailabel== true">
+        <label for="">Enter Valid Offer Code</label>
+        <input type="text" placeholder="Offer code" [(ngModel)]="offerCode" class="form-control">
+    </div>
+    <div class="col-3" *ngIf="offerCode != ''">
+        <p class="text-success" *ngIf="offerCode == 'BUS300' || offerCode == 'FIRST' || offerCode =='GRAB500'"> Offer
+            Valid</p>
+        <p class="text-danger" *ngIf="offerCode !== 'BUS300' && offerCode !== 'FIRST' && offerCode !=='GRAB500'">Invalid
+            Offer code</p>
+    </div>
+</div>
+
+<hr>
+
+
+<div class="row">
+    <div class="col-3">
+        <input type="text" [(ngModel)]="userInput" placeholder="Enter Num">
+    </div>
+    <div class="col-3">
+        @if (userInput > 0  &&  userInput < 10) {
+               <p>User Entered Value between 1- 10</p>
+        } @else if (userInput > 10  &&  userInput < 20) {
+             <p>User Entered Value between 11- 20</p>
+        } @else if (userInput > 20  &&  userInput< 30) {
+              <p>User Entered Value between 21- 30</p>
+        } @else if (userInput > 30  &&  userInput< 40) {
+             <p>User Entered Value between 31- 40</p>
+        } @else {
+            <p class="text-danger">Enter Valid Input</p>
+        } 
+    </div>
+    <!-- <div class="col-3">
+         <p *ngIf="userInput > 0  &&  userInput < 10">User Entered Value between 1- 10</p>
+          <p *ngIf="userInput > 10  &&  userInput < 20">User Entered Value between 11- 20</p>
+          <p *ngIf="userInput > 20  &&  userInput< 30">User Entered Value between 21- 30</p>
+        <p *ngIf="userInput > 30  &&  userInput< 40">User Entered Value between 21- 30</p>
+
+          <p *ngIf="userInput > 0  &&  userInput = 10" class="text-danger">Enter Valid Input</p>
+
+    </div> -->
+</div>

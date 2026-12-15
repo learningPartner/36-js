@@ -1,0 +1,35 @@
+import { NgClass, NgFor, NgStyle } from '@angular/common';
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [NgFor, NgStyle, NgClass],
+  selector: 'app-user-page',
+  styleUrl: './user-page.css',
+  templateUrl: './user-page.html',
+})
+
+export class UserPage {
+
+  isSidePanelVisiable: boolean = false;
+
+
+  studentList: any[] = [
+    {statusColor:'red', studName: 'Sachin', city: 'Mumbai', mobile: '1122334455',isActive:true , subjectList: ["Phy","Che","Math"] },
+    {statusColor:'orange', studName: 'Rohit', city: 'Noida', mobile: '4455667788',isActive:true , subjectList: ["Phy","Che"]},
+    {statusColor:'blue', studName: 'Rahul', city: 'Nagpur', mobile: '4455332211' ,isActive:true, subjectList: ["Phy","Che","Math"]},
+    {statusColor:'red', studName: 'Saurabh', city: 'Jaipur', mobile: '88776655',isActive:false , subjectList: ["Che","Math"]},
+    {statusColor:'green', studName: 'Virat', city: 'Pune', mobile: '9988998800' ,isActive:true, subjectList: ["Phy","Math"]},
+    {statusColor:'yello', studName: 'Aniket', city: 'Pune', mobile: '88776655' ,isActive:false, subjectList: ["Phy","Che"]},
+    {statusColor:'teal', studName: 'Raja', city: 'Mumbai', mobile: '9988998800',isActive:true , subjectList: ["Che","Bio"]},
+  ];
+
+
+  showForm() {
+    this.isSidePanelVisiable = true
+  }
+
+  closeFormPanel() {
+    this.isSidePanelVisiable = false;
+  }
+
+}
