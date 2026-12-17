@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './post-api.html',
 })
 export class PostAPI {
+
   newCustomerObj: any = {
     customerId: 0,
     customerName: '',
@@ -16,6 +17,7 @@ export class PostAPI {
     mobileNo: '',
     email: '',
   };
+  
   customerList = signal<any[]>([]);
   isUpdateMode: boolean = false;
 
