@@ -17,7 +17,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- @for (stud of customerList(); track $index;) {
+                        @for (stud of customerList(); track $index;) {
                         <tr>
                             <td> {{$index +1}}</td>
                             <td> {{stud.customerName}}</td>
@@ -29,7 +29,7 @@
                                      
                             </td>
                         </tr>
-                        } -->
+                        }
                     </tbody>
                 </table>
             </div>
@@ -46,10 +46,26 @@
                     <div class="col-6">
                         <label for="">Enter Name</label>
                         <input type="text" [formField]="customerForm.customerName"  class="form-control">
+                        @if (customerForm.customerName().touched()) {
+                             <div class="text-danger">
+                                @for (item of customerForm.customerName().errors(); track $index) {
+                                    <span>{{item.message}}</span>
+                                } 
+                            </div>
+                        }
+                       
                     </div>
                     <div class="col-6">
                         <label for="">Enter City</label>
                         <input type="text" [formField]="customerForm.customerCity" class="form-control">
+                           @if (customerForm.customerCity().touched()) {
+                             <div class="text-danger">
+                                @for (item of customerForm.customerCity().errors(); track $index) {
+                                    <span>{{item.message}}</span>
+                                } 
+                            </div>
+                        }
+                       
                     </div>
                 </div>
                 <div class="row">
@@ -68,7 +84,7 @@
                     </div>
                     <div class="col-6 text-center">
                         <!-- @if (newCustomerObj.customerId ==0) { -->
-                            <button class="btn btn-success" (click)="onSaveCustomer()">Save Customer</button>
+                            <button class="btn btn-success" [disabled]="customerForm().invalid()" (click)="onSaveCustomer()">Save Customer</button>
                         <!-- } @else {
                             <button class="btn btn-warning" (click)="onUpdateCustomer()">Update Customer</button>
                         } -->

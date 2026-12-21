@@ -1,9 +1,11 @@
+import { JsonPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
+import { Customer } from '../../services/customer';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, JsonPipe],
   selector: 'app-post-api',
   styleUrl: './post-api.css',
   templateUrl: './post-api.html',
@@ -20,15 +22,27 @@ export class PostAPI {
   
   customerList = signal<any[]>([]);
   isUpdateMode: boolean = false;
-
+  ifFormSubmitted: boolean = false;
   http = inject(HttpClient);
+
+  custService =  inject(Customer);
+
+  //custService = new Customer(); //
 
   // constructor(private http: HttpClient) {
 
   // }
-  constructor() {
+  constructor(private customerSrv: Customer) {
     this.getCustomer();
+    debugger;
+    const Course =  this.custService.courseName;
+    const rse =  this.custService.getSquare(8);
   }
+
+  // getSquare(num: number) {
+  //   const result = num * num;
+  //   return result;
+  // }
 
   getCustomer() {
     this.http.get('https://api.freeprojectapi.com/api/CarRentalApp/GetCustomers').subscribe({
@@ -38,9 +52,11 @@ export class PostAPI {
     });
   }
 
-  onSaveCustomer() {
+  onSaveCustomer(formData: NgForm) {
     debugger;
-    this.http
+    this.ifFormSubmitted = true;
+    if(!formData.invalid) {
+      this.http
       .post(
         'https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer',
         this.newCustomerObj,
@@ -59,6 +75,8 @@ export class PostAPI {
           debugger;
         },
       });
+    }
+    
   }
 
   onUpdateCustomer() {
@@ -96,6 +114,14 @@ export class PostAPI {
 
   onEdit(data: any) {
     debugger;
+    const strData  = JSON.stringify(data);
+
+    const pasrData =  JSON.parse(strData);
+
+    const strcLosneData = structuredClone(data); //
+
+    const custData = {...data}
+
     this.newCustomerObj = data;
     this.isUpdateMode = true;
   }

@@ -41,24 +41,69 @@
                 Vehicle Form
             </div>
             <div class="card-body">
+                <form #formInstance="ngForm">
+
+                
                 <div class="row">
                     <div class="col-6">
-                        <label for="">Enter Name</label>
-                        <input type="text" [(ngModel)]="newCustomerObj.customerName" class="form-control">
+                        <label for="">Enter Name <span class="text-danger">*</span></label>
+                        <input type="text" #name="ngModel" [(ngModel)]="newCustomerObj.customerName" name="customerName" required minlength="3" class="form-control">
+                        --{{name.touched}} -- {{name.dirty}}
+                        
+                        @if (name.touched || name.dirty || ifFormSubmitted) {
+                             <div class="text-danger">
+                            <!-- --{{name.errors | json}}
+                            --++ {{name.touched}} -->
+                            @if(name.errors?.['required']) {
+                                <span>This is Required</span>
+                            } @else if (name.errors?.['minlength']) {
+                                <span>Min 3 Char needed</span> 
+                            } 
+                        </div> 
+                        }
+                       
                     </div>
                     <div class="col-6">
                         <label for="">Enter City</label>
-                        <input type="text" [(ngModel)]="newCustomerObj.customerCity" class="form-control">
+                        <input type="text" #custCity="ngModel" [(ngModel)]="newCustomerObj.customerCity" name="customerCity" required class="form-control">
+                        @if (custCity.touched || ifFormSubmitted) {
+                            <div class="text-danger">
+                            @if (custCity.errors?.['required']) {
+                                 <span>This is Required</span> 
+                            }
+                           
+                        </div>
+                        }
+                        
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-6">
                         <label for="">Enter Mobile </label>
-                        <input type="text" [(ngModel)]="newCustomerObj.mobileNo" class="form-control">
+                        <input type="text" #custMobile="ngModel" [(ngModel)]="newCustomerObj.mobileNo" name="mobileNo" required minlength="10" maxlength="10" pattern="[0-9]+" class="form-control">
+                        @if (custMobile.touched || ifFormSubmitted) {
+                            <div class="text-danger">
+                                @if (custMobile.errors?.['required']) {
+                                     <span>Mobile Is Required</span>
+                                } @else if(custMobile.errors?.['minlength']) {
+                                     <span>Min 1-0 Char Needed</span>
+                                } @else if(custMobile.errors?.['pattern']) {
+                                     <span>Only Numbers Allowed</span>
+                                } 
+                            </div>
+                        }
                     </div>
                     <div class="col-6">
                         <label for="">Enter Email</label>
-                        <input type="text" [(ngModel)]="newCustomerObj.email" class="form-control">
+                        <input type="text" #custEmail="ngModel" [(ngModel)]="newCustomerObj.email" name="email"  pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"  class="form-control">
+                        @if (custEmail.touched || ifFormSubmitted) {
+                            <div class="text-danger">
+                                @if (custEmail.errors?.['pattern']) {
+                                     <span>Enter Valid Email</span>
+                                }
+                               
+                            </div>
+                        }
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -66,8 +111,10 @@
                         <button class="btn btn-secondary " (click)="reset()">Reset</button>
                     </div>
                     <div class="col-6 text-center">
+                        --{{formInstance.invalid}}
                         @if (newCustomerObj.customerId ==0) {
-                            <button class="btn btn-success" (click)="onSaveCustomer()">Save Customer</button>
+                             <button class="btn btn-success"  (click)="onSaveCustomer(formInstance)">Save Customer</button>
+                            <!-- <button class="btn btn-success" [disabled]="formInstance.invalid" (click)="onSaveCustomer(formInstance)">Save Customer</button> -->
                         } @else {
                             <button class="btn btn-warning" (click)="onUpdateCustomer()">Update Customer</button>
                         }
@@ -84,6 +131,7 @@
                        
                     </div> -->
                 </div>
+                </form>
                 --{{newCustomerObj.customerId}}
             </div>
         </div>
