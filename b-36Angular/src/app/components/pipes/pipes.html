@@ -1,0 +1,66 @@
+<div class="row">
+    <div class="col-3">
+        firstName = > {{firstName}}
+        <br>
+        {{firstName | uppercase}}
+    </div>
+    <div class="col-3">
+        course => {{course}}
+        <br>
+        {{course | lowercase}}
+    </div>
+    <div class="col-3">
+        fullName => {{fullName}}
+        <br>
+        {{fullName | titlecase}}
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        cityList => {{cityList}}
+        <br>
+        {{cityList | slice:0:3}}
+    </div>
+    <div class="col-3">
+        fullName=> {{fullName}}
+        <br>
+        {{fullName | slice: 0:4}}
+    </div>
+    <div class="col-3">
+        productPrice => {{productPrice}}
+        <br>
+        {{productPrice | number :'1.2-2'}}
+        <br>
+        {{productPrice | number :'1.2-3'}}
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        student => {{student}}
+        <br>
+        {{student | json}}
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-4">
+        currentDate => {{currentDate}}
+    </div>
+    <div class="col-4">
+        {{currentDate | date}}
+        <br>
+        {{currentDate | date:'dd-MM-yy'}}
+         <br>
+        {{currentDate | date:'dd-MM-yyyy'}}
+         <br>
+        {{currentDate | date:'dd-MMM-yyyy'}}
+         <br>
+        {{currentDate | date:'dd-MMMM-yyyy' | uppercase}} 
+           <br>
+        {{currentDate | date:'dd/MMMM/yyyy'}}
+        <br>
+        {{currentDate | date:'dd-MM-yy hh:mm:ss' }}
+    </div>
+</div>

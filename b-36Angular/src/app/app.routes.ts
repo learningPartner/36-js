@@ -13,6 +13,8 @@ import { PostAPI } from './components/post-api/post-api';
 import { VehicleMaster } from './components/vehicle-master/vehicle-master';
 import { ReactiveBasic } from './components/reactive-basic/reactive-basic';
 import { SignalForomBasic } from './components/signal-forom-basic/signal-forom-basic';
+import { Pipes } from './components/pipes/pipes';
+import { LifeCycleEx } from './components/life-cycle-ex/life-cycle-ex';
 
 export const routes: Routes = [
   {
@@ -27,6 +29,14 @@ export const routes: Routes = [
   {
     path: 'reactive-basic',
     component: ReactiveBasic,
+  },
+  {
+    path: 'pipes',
+    component: Pipes,
+  },
+  {
+    path: 'lifecycle',
+    component: LifeCycleEx,
   },
    {
     path: 'signalform',

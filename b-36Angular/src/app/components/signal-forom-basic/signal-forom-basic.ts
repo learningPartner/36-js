@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { form, FormField, minLength, required } from '@angular/forms/signals';
 import { Customer } from '../../services/customer';
 
@@ -9,7 +9,7 @@ import { Customer } from '../../services/customer';
   styleUrl: './signal-forom-basic.css',
   templateUrl: './signal-forom-basic.html',
 })
-export class SignalForomBasic {
+export class SignalForomBasic implements OnInit {
   
   customerObj = signal<CustomerModel>({
     customerId: 0,
@@ -28,10 +28,13 @@ export class SignalForomBasic {
     minLength(schema.customerName,3,{message:'Min 3 Char Needed'})
   })
 
-  constructor() {
-    this.getCustomers()
+  constructor() { 
   }
 
+  ngOnInit(): void {
+    this.getCustomers()
+  }
+  
   getCustomers() {
     debugger;
     this.CustSr.getCustomerList().subscribe({
