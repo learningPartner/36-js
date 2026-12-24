@@ -15,6 +15,8 @@ import { ReactiveBasic } from './components/reactive-basic/reactive-basic';
 import { SignalForomBasic } from './components/signal-forom-basic/signal-forom-basic';
 import { Pipes } from './components/pipes/pipes';
 import { LifeCycleEx } from './components/life-cycle-ex/life-cycle-ex';
+import { ViewChildEx } from './components/view-child-ex/view-child-ex';
+import { Booking } from './components/booking/booking';
 
 export const routes: Routes = [
   {
@@ -37,6 +39,14 @@ export const routes: Routes = [
   {
     path: 'lifecycle',
     component: LifeCycleEx,
+  },
+   {
+    path: 'booking',
+    component: Booking,
+  },
+   {
+    path: 'view-child',
+    component: ViewChildEx,
   },
    {
     path: 'signalform',

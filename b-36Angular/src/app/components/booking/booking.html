@@ -1,0 +1,139 @@
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="mb-1">Bookings</h2>
+            <p class="text-muted mb-0">Manage customer car bookings and billing details</p>
+        </div>
+        <span class="badge text-bg-primary px-3 py-2">Booking Management</span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">Booking List</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Booking ID</th>
+                                    <th scope="col">Customer</th>
+                                    <th scope="col">Mobile</th>
+                                    <th scope="col">Car</th>
+                                    <th scope="col">Booking Date</th>
+                                    <th scope="col">Discount</th>
+                                    <th scope="col">Total Bill</th>
+                                    <th scope="col">Booking UID</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (isLoadingBookings()) {
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted py-4">Loading bookings...</td>
+                                    </tr>
+                                } @else if (bookingError()) {
+                                    <tr>
+                                        <td colspan="9" class="text-center text-danger py-4">{{bookingError()}}</td>
+                                    </tr>
+                                } @else if (bookingList().length === 0) {
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted py-4">No bookings found.</td>
+                                    </tr>
+                                } @else {
+                                    @for (booking of bookingList(); track booking.bookingId) {
+                                        <tr>
+                                            <td>{{booking.bookingId}}</td>
+                                            <td>{{booking.customerName}}</td>
+                                            <td>{{booking.mobileNo}}</td>
+                                            <td>{{booking.brand}} {{booking.model}}</td>
+                                            <td>{{booking.bookingDate}}</td>
+                                            <td>₹{{booking.discount}}</td>
+                                            <td>₹{{booking.totalBillAmount}}</td>
+                                            <td>{{booking.bookingUid}}</td>
+                                            <td class="text-nowrap">
+                                                <button type="button" class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">Booking Details</h5>
+                </div>
+                <div class="card-body">
+                    <form #bookingForm="ngForm">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label for="customerName" class="form-label">Customer Name</label>
+                                <input id="customerName" type="text" class="form-control" placeholder="Enter customer name"
+                                    [(ngModel)]="newBookingObj.customerName" name="customerName">
+                            </div>
+                            <div class="col-6">
+                                <label for="customerCity" class="form-label">Customer City</label>
+                                <input id="customerCity" type="text" class="form-control" placeholder="Enter city"
+                                    [(ngModel)]="newBookingObj.customerCity" name="customerCity">
+                            </div>
+                            <div class="col-6">
+                                <label for="mobileNo" class="form-label">Mobile Number</label>
+                                <input id="mobileNo" type="text" class="form-control" placeholder="Enter mobile number"
+                                    [(ngModel)]="newBookingObj.mobileNo" name="mobileNo">
+                            </div>
+                            <div class="col-6">
+                                <label for="email" class="form-label">Email</label>
+                                <input id="email" type="text" class="form-control" placeholder="Enter email address"
+                                    [(ngModel)]="newBookingObj.email" name="email">
+                            </div>
+                            <div class="col-6">
+                                <label for="bookingId" class="form-label">Booking ID</label>
+                                <input id="bookingId" type="number" class="form-control" placeholder="Enter booking ID"
+                                    [(ngModel)]="newBookingObj.bookingId" name="bookingId">
+                            </div>
+                            <div class="col-6">
+                                <label for="carId" class="form-label">Car ID</label>
+                                <select id="carId" class="form-select" [(ngModel)]="newBookingObj.carId" name="carId">
+                                    <option value="0">Select Car</option>
+                                    @for (item of carList(); track $index) {
+                                        <option [value]="item.carId">{{item.brand}} {{item.model}}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="bookingDate" class="form-label">Booking Date</label>
+                                <input id="bookingDate" type="text" class="form-control"
+                                    placeholder="e.g. 2026-12-24T02:16:52.261Z"
+                                    [(ngModel)]="newBookingObj.bookingDate" name="bookingDate">
+                            </div>
+                            <div class="col-6">
+                                <label for="discount" class="form-label">Discount</label>
+                                <input id="discount" type="number" class="form-control" placeholder="Enter discount"
+                                    [(ngModel)]="newBookingObj.discount" name="discount">
+                            </div>
+                            <div class="col-6">
+                                <label for="totalBillAmount" class="form-label">Total Bill Amount</label>
+                                <input id="totalBillAmount" type="number" class="form-control" placeholder="Enter total amount"
+                                    [(ngModel)]="newBookingObj.totalBillAmount" name="totalBillAmount">
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="button" class="btn btn-outline-secondary w-50">Reset</button>
+                            <button type="button" class="btn btn-primary w-50" (click)="onSaveBooking()">Save Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
